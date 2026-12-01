@@ -1,7 +1,7 @@
 .aboutSection {
   position: relative;
   width: 100%;
-  padding: 4rem 6.5%;
+  padding: 8rem 6.5%;
   overflow: hidden;
   color: #f7f1e9;
   display: flex;
@@ -9,12 +9,10 @@
   isolation: isolate;
 
   background:
-    /* Right side se dark black fade overlay */
-    linear-gradient(270deg, rgb(8, 6, 4) 0%, rgba(8, 6, 4, 0.7) 30%, transparent 65%),
-    /* Bottom se dark black fade overlay */
+    linear-gradient(180deg, rgb(8, 6, 4) 0%, transparent 45%),
+    linear-gradient(270deg, rgb(8, 6, 4) 0%, rgb(8, 6, 4) 30%, transparent 65%),
     linear-gradient(0deg, rgb(8, 6, 4) 0%, transparent 50%),
-    /* Original background image */
-    url("/images/aboutme-bg.png") center/cover no-repeat;
+    url("/images/About-bg.png") center/cover no-repeat;
 
   background-size: cover;
   background-position: center;
@@ -27,10 +25,8 @@
   margin: auto;
   display: grid;
   grid-template-columns: 0.85fr 1.65fr;
-
   gap: 5%;
 }
-
 
 .visualColumn {
   position: relative;
@@ -41,67 +37,25 @@
   justify-content: center;
 }
 
-.imageCircle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 520px;
-  overflow: hidden;
-  border: 1.5px solid #d99a4e;
-  border-radius: 50% 50% 0 0;
-  background: #17100a;
-  box-shadow: 0 0 35px rgba(205, 126, 49, 0.08);
-}
-
-.imageCircle::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg,
-      rgba(8, 6, 4, 0.05) 20%,
-      rgba(8, 6, 4, 0.05) 60%,
-      rgba(8, 6, 4, 0.8) 100%);
-  pointer-events: none;
-}
-
-.workspaceImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(0.85) sepia(15%);
-  transition: transform 0.8s ease;
-}
-
-.imageCircle:hover .workspaceImage {
-  transform: scale(1.05);
-}
-
-/* Signature */
-
 .signature {
   position: absolute;
-  bottom: -30px;
-  right: -80px;
+  bottom: 50px;
+  left: 35%;
   font-family: var(--font-AmsterdamOne);
   font-weight: 200;
   font-size: 28px;
   font-style: italic;
-  color: #dba04f;
-  /* transform: rotate(-8deg); */
-  text-shadow: 0 0 15px rgba(211, 145, 70, 0.25);
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(211, 145, 70, 0.208);
   z-index: 2;
 }
-
-/* Right Content */
 
 .contentColumn {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 45px;
+  gap: 40px;
 }
 
 .mainContent {
@@ -111,65 +65,55 @@
   gap: 45px;
 }
 
-/* About Text */
-
 .aboutText {
   width: 100%;
 }
 
 .sectionNumber {
   display: block;
-  color: #ffc278;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  margin-bottom: 25px;
-    font-family:var(--font-display);
-
-}
-
-.sectionNumber span {
-  font-family: var(--Montez);
-
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  font-family: var(--font-mono);
 }
 
 .aboutText h1 {
-  margin: 0 0 30px;
+  margin: 0 0 20px;
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(44px, 4.2vw, 76px);
+  font-size: clamp(40px, 3.8vw, 68px);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -2px;
 }
 
 .aboutText h1 span {
   display: block;
-  color: #e6aa60;
+  color: var(--gold);
   font-style: italic;
   margin-top: 5px;
 }
 
 .aboutText p {
   color: #e0d9d0;
-  font-size: 16px;
-  line-height: 1.65;
-  margin: 0 0 22px;
-  max-width: 590px;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 540px;
 }
 
-/* Skills */
-
 .skillsColumn {
-  border-left: 1px solid rgba(220, 164, 93, 0.25);
+  border-left: 1px solid rgba(220, 165, 93, 0.122);
   padding-left: 32px;
 }
 
 .skillItem {
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 17px 0;
-  border-bottom: 1px solid rgba(220, 164, 93, 0.15);
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(220, 165, 93, 0.088);
   transition: transform 0.3s ease;
 }
 
@@ -182,9 +126,9 @@
 }
 
 .skillIcon {
-  min-width: 55px;
-  color: #e9ad5c;
-  font-size: 37px;
+  min-width: 45px;
+  color: var(--gold);
+  font-size: 30px;
   font-weight: 300;
   display: flex;
   align-items: center;
@@ -192,31 +136,27 @@
 }
 
 .skillInfo h3 {
-  margin: 0 0 0px;
-  font-size: 20px;
+  margin: 0;
+  font-size: 18px;
   font-weight: 500;
   font-family: var(--font-display);
-  letter-spacing: 0.5px;
 }
 
 .skillInfo p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.2;
+  margin: 2px 0 0;
+  font-size: 12px;
   color: #d4ccc3;
 }
 
-/* Statistics */
-
 .statsContainer {
   width: 70%;
-  border: 1px solid #1d1307;
-  border-radius: 20px;
+  border: 1px solid #1d130791;
+  border-radius: 16px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
-  padding: 20px 10px;
-  background: rgba(15, 10, 6, 0.55);
+  padding: 16px 10px;
+  background: rgba(15, 10, 6, 0.341);
   backdrop-filter: blur(12px);
 }
 
@@ -226,7 +166,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  border-right: 1px solid rgba(220, 164, 93, 0.35);
+  border-right: 1px solid rgba(79, 54, 20, 0.27);
 }
 
 .statItem:last-child {
@@ -235,23 +175,18 @@
 
 .statItem h2 {
   font-family: var(--Montez);
-  font-size: 46px;
-  line-height: 3rem;
+  font-size: 40px;
+  line-height: 2.5rem;
   font-weight: 500;
-  color: #e6ae66;
+  color: var(--gold);
 }
 
 .statItem span {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 3px;
-  line-height: 1.2;
+  font-size: 11px;
+  letter-spacing: 2px;
   color: #f0e9e0;
   font-family: var(--font-display);
-
 }
-
-/* Tablet */
 
 @media (max-width: 1100px) {
   .aboutSection {
@@ -260,15 +195,6 @@
 
   .container {
     grid-template-columns: 0.8fr 1.4fr;
-    gap: 4%;
-  }
-
-  .visualColumn {
-    height: 480px;
-  }
-
-  .imageCircle {
-    height: 420px;
   }
 
   .mainContent {
@@ -281,101 +207,57 @@
     grid-template-columns: repeat(2, 1fr);
     border-left: none;
     padding-left: 0;
-    column-gap: 20px;
   }
 
-  .skillItem {
-    gap: 12px;
-  }
-
-  .contentColumn {
-    gap: 30px;
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 700px) {
-  .aboutSection {
-    padding: 55px 6%;
-  }
-
-  .container {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .visualColumn {
-    max-width: 340px;
-    height: 390px;
-    margin: auto;
-  }
-
-  .imageCircle {
-    height: 350px;
-  }
-
-  .signature {
-    right: -5px;
-    font-size: 40px;
-  }
-
-  .mainContent {
-    gap: 30px;
-  }
-
-  .sectionNumber {
-    font-size: 12px;
-    letter-spacing: 4px;
-  }
-
-  .aboutText h1 {
-    font-size: clamp(43px, 10vw, 58px);
-    margin-bottom: 25px;
-  }
-
-  .aboutText p {
-    font-size: 14px;
-  }
-
-  .skillsColumn {
-    grid-template-columns: 1fr;
-  }
-
-  .skillItem {
-    padding: 15px 0;
+  .skillItem:last-child {
+    border-bottom: 1px solid rgba(220, 165, 93, 0.088);
   }
 
   .statsContainer {
-    min-height: 115px;
-    padding: 15px 5px;
-    border-radius: 14px;
+    width: 90%;
   }
 
   .statItem h2 {
-    font-size: 32px;
+    font-size: 30px;
   }
 
-  .statItem span {
-    font-size: 9px;
-    letter-spacing: 1.5px;
+  .signature {
+    left: 25%;
   }
 }
 
-@media (max-width: 380px) {
-  .aboutText h1 {
-    font-size: 40px;
+@media (max-width: 700px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 35px;
   }
 
-  .statItem h2 {
-    font-size: 27px;
+
+  .signature {
+    display: none;
   }
 
-  .skillInfo h3 {
-    font-size: 16px;
+  .statsContainer {
+    width: 100%;
   }
 
-  .skillInfo p {
-    font-size: 12px;
+  .aboutSection {
+    padding: 2rem 6.5%;
+    background:
+      linear-gradient(to top, rgb(8, 6, 4) 0%,  rgba(8, 6, 4, 0.916) 50%, transparent 100%),
+      url("/images/About-bg.png") center/cover no-repeat;
+    background-position: left center;
   }
+}
+@media (max-width: 500px) {
+  .aboutSection {
+    background-position: 25% center;
+  }
+
+}
+@media (max-width: 375px) {
+    .skillsColumn {
+    grid-template-columns: 1fr;
+  }
+
 }

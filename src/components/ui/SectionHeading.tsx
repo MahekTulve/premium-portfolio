@@ -44,7 +44,7 @@ export function SectionHeading({
   return (
     <header
       ref={ref}
-      className={`mb-16 md:mb-5 ${align === "center" ? "text-center" : ""}`}
+      className={`mb-1 md:mb-5 ${align === "center" ? "text-center" : ""}`}
     >
       <p
         data-reveal

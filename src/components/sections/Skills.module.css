@@ -1,97 +1,273 @@
 .section {
-  padding: 7rem 1.5rem; 
+  position: relative;
+  padding: 2rem 3rem;
+  background: linear-gradient(to bottom, #080604 0%, #0b0b0b 100%);
+  /* background: #060606; */
+  color: #f3f0e9;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-@media (min-width: 768px) {
-  .section {
-    padding-left: 3rem;
-    padding-right: 3rem;
-    padding-top: 10rem; 
-    padding-bottom: 10rem;
-  }
+.bgGlow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 15%;
+  right: -300px;
+  background: radial-gradient(circle,
+      rgba(184, 154, 112, 0.08),
+      transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
 }
 
 .container {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 1400px;
+  max-width: 1360px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
 }
 
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #89857c;
+  font-size: 10px;
+  letter-spacing: 0.25em;
 }
 
-.listItem {
+.sectionNumber {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  font-family: var(--font-mono);
+}
+
+.mainLayout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 5rem;
+  padding: 5rem 0;
+  align-items: start;
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.description {
+  max-width: 380px;
+  margin-top: 2rem;
+  color: #85827b;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.counterBox {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 1.5rem; /* py-6 */
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
-}
-
-.listItem:first-child {
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 280px;
 }
 
-@media (min-width: 768px) {
-  .listItem {
-    padding-top: 2rem; 
-    padding-bottom: 2rem;
-  }
-}
-
-.skillIndex {
-  font-family: monospace;
-  font-size: 0.75rem; 
-  color: rgba(201, 169, 98, 0.6); 
-}
-
-.skillName {
+.countNumber {
+  color: var(--gold);
   font-family: var(--font-display, sans-serif);
-  font-size: 1.875rem; 
-  font-weight: 300; 
-  color: #f5f5f3;
-  transition: all 0.5s ease;
+  font-size: 4.2rem;
+  line-height: 1;
+  font-weight: 300;
 }
 
-@media (min-width: 768px) {
-  .skillName {
-    font-size: 3rem;
-  }
+.countLabel,
+.countSub {
+  display: block;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
 }
 
-@media (min-width: 1024px) {
-  .skillName {
-    font-size: 3.75rem;
-  }
+.countLabel {
+  color: #e5e0d6;
 }
 
-/* Right Meta Text */
-.skillMastery {
-  display: none;
+.countSub {
+  color: #666;
+  margin-top: 6px;
+}
+
+/* Fluid Stream Container (No Card Background) */
+.flowWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.flowHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flowLabel {
+  color: var(--gold);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+}
+
+.flowCount {
+  color: #666;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+/* The Skill Stream Flow Layout */
+.skillStream {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 2.5rem 0;
+}
+
+.skillPill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  cursor: default;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skillPill:hover {
+  background: rgba(184, 154, 112, 0.08);
+  border-color: rgba(184, 154, 112, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.featuredPill {
+  background: rgba(184, 154, 112, 0.06);
+  border-color: rgba(184, 154, 112, 0.25);
+}
+
+.indexNum {
   font-family: monospace;
   font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: #888; 
-  opacity: 0;
-  transition: opacity 0.5s ease;
+  color: #666;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
 }
 
-@media (min-width: 768px) {
-  .skillMastery {
-    display: block;
+.skillPill:hover .indexNum {
+  color: var(--gold);
+}
+
+.skillText {
+  color: #e2ded5;
+  font-family: var(--font-display, sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.skillPill:hover .skillText {
+  color: #f7edd9;
+}
+
+.pillDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #555;
+  transition: all 0.3s ease;
+}
+
+.skillPill:hover .pillDot {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  transform: scale(1.4);
+}
+
+.flowFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #666;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.goldSymbol {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.bottomLine {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #666;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+@media (max-width: 900px) {
+  .mainLayout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3.5rem 0 0.5rem;
+  }
+  .flowFooter {
+    display: none;
   }
 }
 
-.listItem:hover .skillName {
-  transform: translateX(1rem); 
-  color: #c9a962;
-}
+@media (max-width: 600px) {
+  .section {
+    padding: 3rem 1.25rem;
+  }
 
-.listItem:hover .skillMastery {
-  opacity: 1; 
+  .skillStream {
+    gap: 8px;
+    padding: 1.8rem 0;
+  }
+
+  .skillPill {
+    padding: 10px 16px;
+  }
+
+  .skillText {
+    font-size: 14px;
+  }
+
+  .topbar,
+  .bottomLine {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
 }

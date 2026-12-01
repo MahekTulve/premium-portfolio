@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useLayoutEffect } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -21,8 +22,6 @@ export function Work() {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
-
-      // Horizontal pinned portfolio on desktop; natural vertical flow on mobile.
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 768px)", () => {
@@ -51,16 +50,15 @@ export function Work() {
       cards.forEach((card, index) => {
         gsap.fromTo(
           card,
-          { y: 35, opacity: 0.65, scale: 0.97 },
+          { y: 30, opacity: 0.6, scale: 0.98 },
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.9,
+            duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
               trigger: card,
-              containerAnimation: undefined,
               start: "top 88%",
               toggleActions: "play none none reverse",
             },
@@ -89,39 +87,81 @@ export function Work() {
       </div>
 
       <div ref={trackRef} className={styles.track}>
-        {projects.map((project) => (
-          <article
-            key={project.id}
-            data-card
-            className={styles.card}
-            style={{ backgroundColor: project.color }}
-          >
-            <div className={styles.cardOverlay} />
+        {projects.map((project) => {
+          const images =
+            project.images && project.images.length > 0
+              ? project.images
+              : ["/images/placeholder.jpg", "/images/placeholder.jpg", "/images/placeholder.jpg"];
 
-            <div className={styles.cardContent}>
-              <div className={styles.cardMeta}>
-                <span className={styles.metaId}>{project.id}</span>
-                <span className={styles.metaYear}>{project.year}</span>
-              </div>
+          const mainImg = images[0];
+          const thumbImgs = images.slice(1, 3);
 
-              <div>
-                <p className={styles.category}>{project.category}</p>
-                <h3 className={styles.title}>{project.title}</h3>
-                <p className={styles.description}>{project.description}</p>
-
-                <div className={styles.tagWrapper}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className={styles.tag}>
-                      {tag}
-                    </span>
+          return (
+            <a
+              key={project.id}
+              href={project.link || `#${project.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-card
+              className={styles.card}
+              style={{ backgroundColor: project.color }}
+            >
+              {/* Compact Bento Image Grid */}
+              <div className={styles.imageGrid}>
+                <div className={styles.mainImgBox}>
+                  <Image
+                    src={mainImg}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className={styles.projectImage}
+                  />
+                </div>
+                <div className={styles.thumbColumn}>
+                  {thumbImgs.map((imgSrc, idx) => (
+                    <div key={idx} className={styles.thumbImgBox}>
+                      <Image
+                        src={imgSrc}
+                        alt={`${project.title} preview ${idx + 1}`}
+                        fill
+                        sizes="(max-width: 768px) 25vw, 12vw"
+                        className={styles.projectImage}
+                      />
+                    </div>
                   ))}
                 </div>
               </div>
-            </div>
 
-            <div className={styles.cardGlow} />
-          </article>
-        ))}
+              {/* Card Body Content */}
+              <div className={styles.cardBody}>
+                <div>
+                  <div className={styles.cardHeader}>
+                    <span className={styles.metaId}>{project.id}</span>
+                    <span className={styles.category}>{project.category}</span>
+                  </div>
+
+                  <div className={styles.titleRow}>
+                    <h3 className={styles.title}>{project.title}</h3>
+                    <span className={styles.externalIcon}>↗</span>
+                  </div>
+
+                  <p className={styles.description}>{project.description}</p>
+                </div>
+
+                <div className={styles.cardFooter}>
+                  <div className={styles.tagWrapper}>
+                    {project.tags.map((tag) => (
+                      <span key={tag} className={styles.tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span className={styles.metaYear}>{project.year}</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </section>
   );

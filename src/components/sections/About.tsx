@@ -4,26 +4,10 @@ import { motion, Variants } from "framer-motion";
 import styles from "./About.module.css";
 
 const skills = [
-  {
-    icon: "</>",
-    title: "Development",
-    description: "Clean & Scalable Code",
-  },
-  {
-    icon: "▱",
-    title: "Design",
-    description: "Modern & User-Centric",
-  },
-  {
-    icon: "▷",
-    title: "Motion",
-    description: "Smooth & Interactive",
-  },
-  {
-    icon: "♧",
-    title: "Optimization",
-    description: "Fast, Responsive & SEO Friendly",
-  },
+  { icon: "</>", title: "Development", description: "Clean & Scalable Code" },
+  { icon: "▱", title: "Design", description: "Modern & User-Centric" },
+  { icon: "▷", title: "Motion", description: "Smooth & Interactive" },
+  { icon: "♧", title: "Optimization", description: "Fast & Responsive" },
 ];
 
 const stats = [
@@ -32,42 +16,33 @@ const stats = [
   { number: "100%", label: "CLIENT", subLabel: "FOCUS" },
 ];
 
-// Animation Variants with explicit Types & const assertions
 const containerVariant: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.15, delayChildren: 0.1 },
   },
 };
 
 const itemVariant: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { 
-      duration: 0.6, 
-      ease: [0.25, 0.1, 0.25, 1] as const // <--- Yeh fix hai
-    },
+    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
   },
 };
 
 const imageVariant: Variants = {
-  hidden: { opacity: 0, scale: 0.92 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.8, ease: "easeOut" },
-  },
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: "easeOut" } },
 };
 
 export default function AboutSection() {
   return (
     <section className={styles.aboutSection} id="about">
+                <div className={styles.signature}>Mahek.</div>
+
       <motion.div
         className={styles.container}
         variants={containerVariant}
@@ -75,9 +50,7 @@ export default function AboutSection() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
-        {/* Visual Column / Image / Signature */}
         <motion.div className={styles.visualColumn} variants={imageVariant}>
-          <div className={styles.signature}>Mahek.</div>
         </motion.div>
 
         <div className={styles.contentColumn}>
@@ -95,28 +68,16 @@ export default function AboutSection() {
               </h1>
 
               <p>
-                I design and develop modern, high-performance websites
-                that blend aesthetics, interactivity, and a smooth user
-                experience.
-              </p>
-
-              <p>
-                With a strong eye for design and detail, I turn ideas into
-                responsive, animated, and meaningful digital experiences
-                using modern web technologies.
+                Crafting modern, high-performance web experiences with a strong focus 
+                on clean aesthetics, fluid motion, and seamless user interaction.
               </p>
             </motion.div>
 
             {/* Skills */}
             <motion.div className={styles.skillsColumn} variants={containerVariant}>
               {skills.map((skill, index) => (
-                <motion.div
-                  className={styles.skillItem}
-                  key={index}
-                  variants={itemVariant}
-                >
+                <motion.div className={styles.skillItem} key={index} variants={itemVariant}>
                   <div className={styles.skillIcon}>{skill.icon}</div>
-
                   <div className={styles.skillInfo}>
                     <h3>{skill.title}</h3>
                     <p>{skill.description}</p>
@@ -129,11 +90,7 @@ export default function AboutSection() {
           {/* Statistics */}
           <motion.div className={styles.statsContainer} variants={containerVariant}>
             {stats.map((stat, index) => (
-              <motion.div
-                className={styles.statItem}
-                key={index}
-                variants={itemVariant}
-              >
+              <motion.div className={styles.statItem} key={index} variants={itemVariant}>
                 <h2>{stat.number}</h2>
                 <span>{stat.label}</span>
                 <span>{stat.subLabel}</span>

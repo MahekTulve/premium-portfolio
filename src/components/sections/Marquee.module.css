@@ -1,34 +1,58 @@
-
 .section {
   overflow: hidden;
-  border-top: 1px solid #c9a86225; 
-  border-bottom: 1px solid #c9a86225;
-  background-color: #c9a8620e; 
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  border-top: 1px solid #6b562725;
+  border-bottom: 1px solid #6c572825;
+  background-color: #947b460e;
+  /* Mobile par kam padding, desktop par zyada */
+  padding-top: clamp(0.5rem, 1.5vw, 0.8rem);
+  padding-bottom: clamp(0.5rem, 1.5vw, 0.8rem);
+  width: 100%;
 }
 
 .track {
   display: flex;
-  width: max-content; 
-  gap: 3rem; 
+  width: max-content;
   white-space: nowrap;
+  will-change: transform; /* Smooth animation ke liye */
+  /* Gap ko padding se replace kiya hai taaki GSAP -50% loop bina jump ke chale */
 }
 
 .item {
   display: flex;
   align-items: center;
-  gap: 3rem; 
+  /* Responsive gap aur font-size */
+  gap: 1.5rem;
+  padding-right: 1.5rem;
   font-family: var(--font-display);
-  font-size: 1.8rem; 
+  font-style: italic;
+  font-size: 1rem; /* Mobile default */
   font-weight: 300;
-  text-transform: uppercase; 
-  letter-spacing: 0.1em; 
-  color: #c9a962; 
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
 }
 
-
-
 .star {
-  color: #c9a962; 
+  color: var(--gold);
+  font-size: 0.85em;
+}
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+  .item {
+    gap: 2.25rem;
+    padding-right: 2.25rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.09em;
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: 1024px) {
+  .item {
+    gap: 3rem;
+    padding-right: 3rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+  }
 }

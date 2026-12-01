@@ -90,7 +90,7 @@ export function Hero() {
       </video>
       
 
-      <motion.div
+      {/* <motion.div
         data-hero-fade
         className={styles.scrollIndicator}
         animate={{ y: [0, 8, 0] }}
@@ -98,7 +98,7 @@ export function Hero() {
       >
         <span className={styles.scrollText}>Scroll</span>
         <span className={styles.scrollLine} />
-      </motion.div>
+      </motion.div> */}
     </section>
   );
 }

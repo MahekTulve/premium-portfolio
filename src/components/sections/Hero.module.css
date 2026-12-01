@@ -60,7 +60,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.4em;
-  color: #c9a962;
+  color: var(--gold);
 }
 
 .title {
