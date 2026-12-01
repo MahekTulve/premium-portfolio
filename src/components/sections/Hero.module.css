@@ -1,0 +1,157 @@
+.section {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 8rem 1.5rem 5rem 1.5rem;
+}
+
+.photoctn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-bottom: 7rem;
+  }
+}
+
+.topGlow {
+  pointer-events: none;
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  height: 70vh;
+  width: 70vw;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  opacity: 0.4;
+  filter: blur(120px);
+}
+
+.bottomGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at bottom, rgba(201, 169, 98, 0.06), transparent 60%);
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.subtitle {
+  margin-bottom: 1.5rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: #c9a962;
+}
+
+.title {
+  font-family: var(--font-display, sans-serif);
+  font-size: clamp(3rem, 12vw, 9rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: #f5f5f3;
+}
+
+.titleBlock {
+  display: block;
+}
+
+.char {
+  display: inline-block;
+}
+
+.metaContainer {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .metaContainer {
+    margin-top: 4rem;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.tagline {
+  max-width: 28rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: #888;
+}
+
+@media (min-width: 768px) {
+  .tagline {
+    font-size: 1.25rem;
+  }
+}
+
+.roleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.roleLine {
+  height: 1px;
+  width: 4rem;
+  /* w-16 */
+  background-color: rgba(201, 169, 98, 0.5);
+}
+
+.roleText {
+  font-family: monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #888;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  /* gap-2 */
+}
+
+.scrollText {
+  font-family: monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #888;
+}
+
+.scrollLine {
+  height: 2.5rem;
+  width: 1px;
+  background: linear-gradient(to bottom, #c9a962, transparent);
+}

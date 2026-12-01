@@ -1,0 +1,118 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-left: 3rem; 
+    padding-right: 3rem;
+    padding-top: 12rem;
+    padding-bottom: 12rem;
+  }
+}
+
+.bgGlow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201, 169, 98, 0.08), transparent 65%);
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1400px;
+  text-align: center;
+}
+
+.label {
+  margin-top: 0;
+  margin-bottom: 1.5rem; 
+  font-family: monospace;
+  font-size: 0.75rem; 
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: #c9a962; 
+}
+
+.title {
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 56rem;
+  font-family: var(--font-display, sans-serif);
+  font-size: 2.25rem; 
+  font-weight: 300;
+  line-height: 1.1;
+  color: #f5f5f3; 
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 4.5rem;
+  }
+}
+
+.title :global(.word) {
+  margin-right: 0.25em;
+  display: inline-block;
+}
+
+.description {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 2rem;
+  margin-bottom: 0;
+  max-width: 32rem; 
+  font-size: 1.125rem; 
+  color: #888; 
+}
+
+.buttonWrapper {
+  margin-top: 3rem; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .buttonWrapper {
+    flex-direction: row; 
+  }
+}
+
+.socialWrapper {
+  margin-top: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem; 
+}
+
+.socialLink {
+  font-family: monospace;
+  font-size: 0.75rem; 
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #888; 
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.socialLink:hover {
+  color: #c9a962;
+}
