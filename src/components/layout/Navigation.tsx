@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-// Assuming this is where your logo is located
 import styles from "./Navigation.module.css";
 
 const links = [
@@ -14,25 +13,18 @@ const links = [
 ];
 
 export function Navigation() {
-  // 'visible' controls sliding in/out from top
   const [visible, setVisible] = useState(false);
-  // 'scrolled' controls the background blur (added after passing hero)
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  
-  // Ref for the header to detect height if needed
+
   const headerRef = useRef<HTMLDivElement>(null);
 
-  // 1. Handle Scroll Logic (Visibility & Blur)
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      
-      // Change this value (500) to match the height of your first section (Hero)
-      const heroHeight = 500; 
+      const heroHeight = 500;
 
-      // Show navbar after scrolling down 500px
       if (currentScrollY > heroHeight) {
         setVisible(true);
         setScrolled(true);
@@ -42,20 +34,17 @@ export function Navigation() {
       }
     };
 
-    // Run once on mount in case of refresh midway down the page
     handleScroll();
-    
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // 2. Handle Active Section Highlight (Intersection Observer)
   useEffect(() => {
     const observerOptions = {
       root: null,
-      // Trigger when section is 30% visible in viewport
-      rootMargin: '0px',
-      threshold: 0.3, 
+      rootMargin: "0px",
+      threshold: 0.3,
     };
 
     const observerCallback: IntersectionObserverCallback = (entries) => {
@@ -68,7 +57,6 @@ export function Navigation() {
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    // Observe all sections defined in links
     links.forEach((link) => {
       const element = document.querySelector(link.href);
       if (element) observer.observe(element);
@@ -79,7 +67,6 @@ export function Navigation() {
     };
   }, []);
 
-  // 3. Prevent scrolling when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
@@ -87,37 +74,50 @@ export function Navigation() {
     };
   }, [menuOpen]);
 
-  // Close mobile menu on click (for hash links)
-  const handleLinkClick = (href: string) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const handleLinkClick = () => {
     setMenuOpen(false);
-    // Optional: smooth scroll polyfill if needed, default html behavior is usually fine
   };
 
   return (
     <>
       <motion.header
         ref={headerRef}
-        // Framer motion handles the initial mount animation, CSS handles scroll toggling
         initial={{ y: -100, opacity: 0 }}
-        animate={{ 
-          y: visible ? 0 : -100, 
-          opacity: visible ? 1 : 0 
+        animate={{
+          y: visible ? 0 : -100,
+          opacity: visible ? 1 : 0,
         }}
         transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-        className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${visible ? styles.visible : ""}`}
+        className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${
+          visible ? styles.visible : ""
+        }`}
       >
         <nav className={styles.navContainer}>
           <a href="#" className={styles.logo} aria-label="Homepage">
-            <img src="/images/MahekLogo.webp" alt="Logo" className={styles.logoImage} />
+            <img
+              src="/images/MahekLogo.webp"
+              alt="Logo"
+              className={styles.logoImage}
+            />
           </a>
 
           {/* Desktop Menu */}
           <ul className={styles.desktopMenu}>
             {links.map((link) => (
               <li key={link.href}>
-                <a 
-                  href={link.href} 
-                  className={`${styles.navLink} ${activeSection === link.href ? styles.activeLink : ""}`}
+                <a
+                  href={link.href}
+                  className={`${styles.navLink} ${
+                    activeSection === link.href ? styles.activeLink : ""
+                  }`}
                 >
                   {link.label}
                   <span className={styles.underline} />
@@ -126,62 +126,91 @@ export function Navigation() {
             ))}
           </ul>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button (Minimal Two-Bar / Close Icon) */}
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className={styles.menuButton}
+            className={`${styles.menuButton} ${
+              menuOpen ? styles.menuButtonOpen : ""
+            }`}
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            <span
-              className={`${styles.burgerLine} ${
-                menuOpen ? styles.burgerLineOpen1 : ""
-              }`}
-            />
-            <span
-              className={`${styles.burgerLine} ${
-                menuOpen ? styles.burgerLineOpen2 : ""
-              }`}
-            />
-            <span
-              className={`${styles.burgerLine} ${
-                menuOpen ? styles.burgerLineOpen3 : ""
-              }`}
-            />
+            <span className={styles.iconTop} />
+            <span className={styles.iconBottom} />
           </button>
         </nav>
       </motion.header>
 
-      {/* Mobile Overlay AnimatePresence */}
+      {/* Mobile Right Sidebar Drawer */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className={styles.mobileOverlay}
-          >
-            <ul className={styles.mobileMenu}>
-              {links.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.3 }}
-                >
-                  <a
-                    href={link.href}
-                    onClick={() => handleLinkClick(link.href)}
-                    className={styles.mobileNavLink}
-                  >
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setMenuOpen(false)}
+              className={styles.mobileBackdrop}
+              aria-hidden="true"
+            />
+
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className={styles.mobileDrawer}
+              aria-label="Mobile navigation"
+            >
+              <div className={styles.drawerHeader}>
+                <span className={styles.drawerEyebrow}>Navigate</span>
+                <span className={styles.drawerCount}>0{links.length}</span>
+              </div>
+
+              <ul className={styles.drawerMenu}>
+                {links.map((link, i) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <motion.li
+                      key={link.href}
+                      initial={{ opacity: 0, x: 16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 10 }}
+                      transition={{
+                        delay: 0.06 + i * 0.04,
+                        duration: 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={styles.drawerMenuItem}
+                    >
+                      <a
+                        href={link.href}
+                        onClick={handleLinkClick}
+                        className={`${styles.drawerNavLink} ${
+                          isActive ? styles.drawerNavLinkActive : ""
+                        }`}
+                      >
+                        <span className={styles.drawerLinkLeft}>
+                          <span className={styles.drawerIndex}>0{i + 1}</span>
+                          <span className={styles.drawerLinkText}>
+                            {link.label}
+                          </span>
+                        </span>
+                        <span className={styles.drawerArrow}>→</span>
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              <div className={styles.drawerFooter}>
+                <span className={styles.drawerDot} />
+                <span className={styles.drawerFooterText}>Tap outside to close</span>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </>

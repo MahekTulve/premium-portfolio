@@ -1,0 +1,125 @@
+.section {
+  padding: var(--section-pad) 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.earth {
+  position: absolute;
+  right: -8%;
+  top: 20%;
+  width: min(480px, 45vw);
+  height: min(480px, 45vw);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+.earthSphere {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+      circle at 30% 30%,
+      rgba(201, 169, 98, 0.4),
+      transparent 40%
+    ),
+    radial-gradient(circle at 70% 60%, #1a3a5c, #0a1520 50%, #030303 100%);
+  box-shadow: inset -20px -20px 60px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(201, 169, 98, 0.15);
+  animation: rotateEarth 40s linear infinite;
+}
+
+@keyframes rotateEarth {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.imageWrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.imageFrame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--border-gold);
+  pointer-events: none;
+}
+
+.title {
+  margin-bottom: 1.25rem;
+}
+
+.desc {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 32rem;
+  line-height: 1.8;
+}
+
+.values {
+  list-style: none;
+  margin-bottom: 2.5rem;
+}
+
+.valueItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+
+.check {
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.btn {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: 1px solid var(--border-gold);
+  color: var(--gold-light);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.btn:hover {
+  background: rgba(201, 169, 98, 0.1);
+  box-shadow: 0 0 32px var(--glow-gold);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .earth {
+    opacity: 0.2;
+    right: -20%;
+  }
+}

@@ -86,7 +86,7 @@ export function Hero() {
         playsInline
         preload="auto"
       >
-        <source src="/videos/Hero.mp4" type="video/mp4" />
+        <source src="/videos/Hero.webm" type="video/webm" />
       </video>
       
 

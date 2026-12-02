@@ -5,10 +5,9 @@ export const site = {
   email: "tulvemahek@gmail.com",
   location: "India",
   social: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
-    dribbble: "https://dribbble.com",
+    github: "https://github.com/MahekTulve",
+    linkedin: "https://www.linkedin.com/in/mahek-tulve-732aa0287/",
+   
   },
 };
 
@@ -24,15 +23,15 @@ export const projects = [
     color: "#1a1510",
     link: "https://ev-city-website.vercel.app/",
     images: [
-      "/images/EVCity.png",
-      "/images/EVCity_One.png",
-      "/images/EVCity_two.png",
+      "/images/EVCity.webp",
+      "/images/EVCity_One.webp",
+      "/images/EVCity_two.webp",
     ],
   },
   {
     id: "02",
     title: "Waterfront Living ",
-    category: "Real Estate · Luxury Residences",
+    category: "Real Estate · Residences",
     year: "2026",
     description:
       "Luxury real estate website with smooth animations and interactive transitions.",
@@ -40,15 +39,15 @@ export const projects = [
     color: "#0f1218",
     link: "https://ev23malibuwest.com/",
     images: [
-      "/images/Malibu.png",
-      "/images/Malibu_two.png",
-      "/images/Malibu_One.png",
+      "/images/Malibu.webp",
+      "/images/Malibu_two.webp",
+      "/images/Malibu_One.webp",
     ],
   },
   {
     id: "03",
     title: "Luxury Residences",
-    category: "Real Estate · Premium Residences",
+    category: "Real Estate · Residences",
     year: "2025",
     description:
       "Immersive property showcase with GSAP-powered animations and fluid scrolling.",
@@ -56,15 +55,15 @@ export const projects = [
     color: "#0d0f0d",
     link: "https://ev23malibuwest.com/",
     images: [
-      "/images/marina.png",
-      "/images/marina_two.png",
-      "/images/marina_one.png",
+      "/images/marina.webp",
+      "/images/marina_two.webp",
+      "/images/marina_one.webp",
     ],
   },
   {
     id: "04",
     title: "Elevated Living",
-    category: "Real Estate · Luxury Residences",
+    category: "Real Estate · Residences",
     year: "2025",
     description:
       "Elegant property showcase with immersive visuals and refined scroll animations.",
@@ -72,9 +71,9 @@ export const projects = [
     color: "#141210",
     link: "https://solariskharghar.com/solaris-reserve",
     images: [
-      "/images/solaris.png",
-      "/images/solaris_two.png",
-      "/images/solaris_one.png",
+      "/images/solaris.webp",
+      "/images/solaris_two.webp",
+      "/images/solaris_one.webp",
     ],
   },
 ];
@@ -96,6 +95,10 @@ export const skills = [
   'Web Animations',
   'Accessibility',
   'Cross-Browser Compatibility',
+  'Git',
+  'GitHub',
+  'Optimization',
+  
 ];
 
 export const experience = [

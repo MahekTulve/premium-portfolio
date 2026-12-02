@@ -1,0 +1,44 @@
+.section {
+  padding: 3rem 0;
+  border-block: 1px solid rgba(201, 169, 98, 0.12);
+  background: var(--bg-charcoal);
+  overflow: hidden;
+}
+
+.label {
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.marqueeWrap {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  gap: clamp(3rem, 8vw, 6rem);
+  width: max-content;
+  padding-inline: 2rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  letter-spacing: 0.35em;
+  white-space: nowrap;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.75;
+}

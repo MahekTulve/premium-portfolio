@@ -14,37 +14,32 @@ export function Work() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
+useLayoutEffect(() => {
+  const section = sectionRef.current;
+  const track = trackRef.current;
 
-    if (!section || !track) return;
+  if (!section || !track) return;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
-      const mm = gsap.matchMedia();
+  const ctx = gsap.context(() => {
+    const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
+    const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 768px)", () => {
-        const getDistance = () =>
-          Math.max(0, track.scrollWidth - window.innerWidth + 48);
+    mm.add("(min-width: 768px)", () => {
+      const getDistance = () =>
+        Math.max(0, track.scrollWidth - window.innerWidth + 48);
 
-        gsap.to(track, {
-          x: () => -getDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: () => `+=${getDistance()}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
-
-      mm.add("(max-width: 767px)", () => {
-        gsap.set(track, { clearProps: "transform" });
+      gsap.to(track, {
+        x: () => -getDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${getDistance()}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
       });
 
       cards.forEach((card, index) => {
@@ -66,14 +61,18 @@ export function Work() {
           }
         );
       });
+    });
 
-      ScrollTrigger.refresh();
+    mm.add("(max-width: 767px)", () => {
+      gsap.set(track, { clearProps: "transform" });
+      gsap.set(cards, { clearProps: "transform,opacity" });
+    });
 
-      return () => mm.revert();
-    }, section);
+    ScrollTrigger.refresh();
+  }, section);
 
-    return () => ctx.revert();
-  }, []);
+  return () => ctx.revert();
+}, []);
 
   return (
     <section id="work" ref={sectionRef} className={styles.section}>
