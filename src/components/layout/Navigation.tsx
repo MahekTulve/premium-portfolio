@@ -142,7 +142,6 @@ export function Navigation() {
         </nav>
       </motion.header>
 
-      {/* Mobile Right Sidebar Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <>
