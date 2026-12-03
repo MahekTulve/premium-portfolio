@@ -145,7 +145,7 @@ export function Contact() {
 
               <div className={styles.infoGrid}>
                 <div>
-                  <span className={styles.cardMeta}>Base & Timezone</span>
+                  <span className={styles.cardMeta}>Base & Time</span>
                   <p className={styles.infoValue}>
                     {site.location} {istTime && `• ${istTime} IST`}
                   </p>

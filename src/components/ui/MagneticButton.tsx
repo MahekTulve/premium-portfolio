@@ -33,7 +33,7 @@ export function MagneticButton({
   };
 
   const base =
-    "group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-gold/30 bg-transparent px-8 py-4 text-sm uppercase tracking-[0.2em] text-cream transition-colors duration-500 hover:border-gold hover:text-gold";
+    "group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-gold/30 bg-transparent px-8 py-4 text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] text-cream transition-colors duration-500 hover:border-gold hover:text-gold";
 
   const inner = (
     <>

@@ -3,8 +3,6 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
-import { site } from "@/data/portfolio";
 // CSS Module import kiya
 import styles from "./Hero.module.css";
 
@@ -65,16 +63,7 @@ export function Hero() {
     });
   }, []);
 
-  const splitText = (text: string) =>
-    text.split("").map((char, i) => (
-      <span
-        key={`${char}-${i}`}
-        className={`${styles.char}`}
-        style={{ transformOrigin: "bottom center" }}
-      >
-        {char === " " ? "\u00A0" : char}
-      </span>
-    ));
+  
 
   return (
     <section ref={sectionRef} className={styles.section}>

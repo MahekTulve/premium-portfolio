@@ -30,7 +30,7 @@ export function Footer() {
     <footer ref={ref} className={styles.footer}>
       <div className={styles.container}>
         <p className={styles.text}>
-          © {new Date().getFullYear()} {site.name}. Crafted with precision.
+          © {new Date().getFullYear()} {site.name}. <br className={styles.onlyMobile} /> Crafted with precision.
         </p>
         <p className={styles.text}>
           Premium Portfolio · Next.js

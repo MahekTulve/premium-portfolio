@@ -3,7 +3,8 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Navigation.module.css";
-
+import { BsLayoutSidebarInsetReverse } from "react-icons/bs";
+import Image from "next/image";
 const links = [
   { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
@@ -96,15 +97,16 @@ export function Navigation() {
           opacity: visible ? 1 : 0,
         }}
         transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-        className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${
-          visible ? styles.visible : ""
-        }`}
+        className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${visible ? styles.visible : ""
+          }`}
       >
         <nav className={styles.navContainer}>
           <a href="#" className={styles.logo} aria-label="Homepage">
-            <img
+            <Image
               src="/images/MahekLogo.webp"
-              alt="Logo"
+              alt="Mahek Logo"
+              width={180}
+              height={60}
               className={styles.logoImage}
             />
           </a>
@@ -115,9 +117,8 @@ export function Navigation() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`${styles.navLink} ${
-                    activeSection === link.href ? styles.activeLink : ""
-                  }`}
+                  className={`${styles.navLink} ${activeSection === link.href ? styles.activeLink : ""
+                    }`}
                 >
                   {link.label}
                   <span className={styles.underline} />
@@ -131,13 +132,11 @@ export function Navigation() {
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className={`${styles.menuButton} ${
-              menuOpen ? styles.menuButtonOpen : ""
-            }`}
+            className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""
+              }`}
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            <span className={styles.iconTop} />
-            <span className={styles.iconBottom} />
+            <BsLayoutSidebarInsetReverse />
           </button>
         </nav>
       </motion.header>
@@ -187,9 +186,8 @@ export function Navigation() {
                       <a
                         href={link.href}
                         onClick={handleLinkClick}
-                        className={`${styles.drawerNavLink} ${
-                          isActive ? styles.drawerNavLinkActive : ""
-                        }`}
+                        className={`${styles.drawerNavLink} ${isActive ? styles.drawerNavLinkActive : ""
+                          }`}
                       >
                         <span className={styles.drawerLinkLeft}>
                           <span className={styles.drawerIndex}>0{i + 1}</span>

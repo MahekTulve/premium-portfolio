@@ -18,12 +18,10 @@
   right: -10%;
   width: 55rem;
   height: 55rem;
-  background: radial-gradient(
-    circle,
-    rgba(201, 169, 98, 0.1) 0%,
-    rgba(201, 169, 98, 0.02) 45%,
-    transparent 70%
-  );
+  background: radial-gradient(circle,
+      rgba(201, 169, 98, 0.1) 0%,
+      rgba(201, 169, 98, 0.02) 45%,
+      transparent 70%);
   filter: blur(40px);
 }
 
@@ -31,10 +29,8 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.02) 1px,
-      transparent 1px
-    ),
+  background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
@@ -92,11 +88,13 @@
 }
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.45;
     transform: scale(0.85);
@@ -166,11 +164,9 @@
 
 /* Right Column Glass Card */
 .glassCard {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.045) 0%,
-    rgba(255, 255, 255, 0.015) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 1.25rem;
   padding: 2rem;
@@ -325,4 +321,52 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: #666;
+}
+
+@media (max-width: 640px) {
+  .bottomSignature {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .section {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+}
+
+@media (max-width: 425px) {
+
+  .section {
+    padding: 1rem 1rem 1.5rem;
+  }
+
+  .glassCard {
+    padding: 1rem;
+  }
+
+  .divider {
+    height: 1px;
+    margin: 0.75rem 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .watermarkName {
+    font-size: 2.6rem;
+  }
+
+  .footerBar {
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+  }
+
+  .infoGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
 }
