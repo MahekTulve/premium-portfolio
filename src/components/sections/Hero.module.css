@@ -1,11 +1,18 @@
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
 .section {
   position: relative;
   display: flex;
+  min-height: 100vh;
   min-height: 100dvh;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  padding: 8rem 1.5rem 5rem 1.5rem;
+  padding: 8rem 1.5rem 5rem;
+  background: #080807;
 }
 
 .photoctn {
@@ -26,6 +33,10 @@
   }
 }
 
+/* =========================================
+   ORIGINAL HERO STYLES
+========================================= */
+
 .topGlow {
   pointer-events: none;
   position: absolute;
@@ -42,7 +53,14 @@
 .bottomGlow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at bottom, rgba(201, 169, 98, 0.06), transparent 60%);
+  z-index: 1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at bottom,
+    rgba(201, 169, 98, 0.06),
+    transparent 60%
+  );
 }
 
 .container {
@@ -118,7 +136,6 @@
 .roleLine {
   height: 1px;
   width: 4rem;
-  /* w-16 */
   background-color: rgba(201, 169, 98, 0.5);
 }
 
@@ -139,7 +156,6 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  /* gap-2 */
 }
 
 .scrollText {
@@ -154,4 +170,548 @@
   height: 2.5rem;
   width: 1px;
   background: linear-gradient(to bottom, #c9a962, transparent);
+}
+
+/* =========================================
+   EDITORIAL LUXURY PRELOADER
+========================================= */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 38px 6%;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #090908;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 1.1s ease,
+    visibility 1.1s ease;
+}
+
+.preloaderExit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Background Ambient Lights */
+
+.ambientLight {
+  position: absolute;
+  z-index: -1;
+
+  width: 550px;
+  height: 550px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(185, 145, 74, 0.12),
+    rgba(185, 145, 74, 0.035) 35%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+
+  animation: ambientMove 6s ease-in-out infinite alternate;
+}
+
+.ambientLightTwo {
+  position: absolute;
+  z-index: -1;
+
+  width: 300px;
+  height: 300px;
+
+  right: -150px;
+  bottom: -120px;
+
+  border-radius: 50%;
+
+  background: rgba(185, 145, 74, 0.07);
+  filter: blur(100px);
+
+  animation: ambientMove 8s ease-in-out infinite alternate-reverse;
+}
+
+/* Top Information */
+
+.preloaderTop {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: rgba(226, 215, 191, 0.45);
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+
+  animation: topReveal 1s ease both;
+}
+
+/* Main Content */
+
+.revealContent {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin: auto 0;
+}
+
+/* Eyebrow */
+
+.preloaderEyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  margin-bottom: 28px;
+
+  color: #c9a962;
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.4em;
+
+  animation: eyebrowReveal 1.2s ease both;
+}
+
+.eyebrowLine {
+  display: block;
+  width: 30px;
+  height: 1px;
+
+  background: rgba(201, 169, 98, 0.65);
+}
+
+/* Main Name Reveal */
+
+.nameReveal {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.nameText {
+  position: relative;
+
+  margin: 0;
+  padding: 8px 0;
+
+  color: #e8e2d7;
+
+  font-family: var(--font-display, "Cormorant Garamond", serif);
+
+  font-size: clamp(70px, 15vw, 190px);
+
+  font-weight: 300;
+  line-height: 0.95;
+
+  letter-spacing: 0.06em;
+
+  white-space: nowrap;
+
+  clip-path: inset(0 100% 0 0);
+
+  animation: nameReveal 1.8s cubic-bezier(0.76, 0, 0.24, 1)
+    0.25s forwards;
+}
+
+.nameDot {
+  color: #c9a962;
+
+  text-shadow:
+    0 0 20px rgba(201, 169, 98, 0.5);
+}
+
+/* Golden Light Sweep */
+
+.goldSweep {
+  position: absolute;
+  top: 0;
+  left: -35%;
+
+  width: 20%;
+  height: 100%;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 237, 191, 0.16),
+    rgba(201, 169, 98, 0.65),
+    rgba(255, 244, 210, 0.2),
+    transparent
+  );
+
+  filter: blur(8px);
+
+  transform: skewX(-18deg);
+
+  animation: goldenSweep 2s ease-in-out 1s infinite;
+}
+
+/* Underline */
+
+.nameUnderline {
+  position: relative;
+
+  width: min(280px, 65%);
+  height: 1px;
+
+  margin-top: 25px;
+
+  background: rgba(201, 169, 98, 0.15);
+
+  overflow: hidden;
+}
+
+.nameUnderline span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c9a962,
+    #fff0c5,
+    #c9a962,
+    transparent
+  );
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  animation: underlineReveal 1.4s ease 1s forwards;
+}
+
+/* Description */
+
+.preloaderDescription {
+  margin-top: 22px;
+
+  color: rgba(226, 215, 191, 0.55);
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.38em;
+
+  animation: bottomReveal 1.2s ease 1s both;
+}
+
+.preloaderDescription i {
+  color: #c9a962;
+  font-style: normal;
+  padding: 0 5px;
+}
+
+/* Bottom Content */
+
+.preloaderBottom {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+}
+
+.loadingText {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 13px;
+
+  font-family: monospace;
+  font-size: 9px;
+
+  letter-spacing: 0.2em;
+
+  color: rgba(226, 215, 191, 0.55);
+}
+
+.loadingDots {
+  display: flex;
+  gap: 5px;
+}
+
+.loadingDots i {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #c9a962;
+
+  animation: dotBlink 1s ease-in-out infinite;
+}
+
+.loadingDots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loadingDots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Progress */
+
+.progressTrack {
+  width: 100%;
+  height: 1px;
+
+  background: rgba(201, 169, 98, 0.17);
+
+  overflow: hidden;
+}
+
+.progressBar {
+  width: 35%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c9a962,
+    #fff0c5,
+    transparent
+  );
+
+  animation: progressMove 1.8s ease-in-out infinite;
+}
+
+/* Footer */
+
+.bottomMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 14px;
+
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+
+  color: rgba(226, 215, 191, 0.3);
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+
+@keyframes nameReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(15px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldenSweep {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.8;
+  }
+
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+@keyframes underlineReveal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes eyebrowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bottomReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes topReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ambientMove {
+  from {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes dotBlink {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes progressMove {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .preloader {
+    padding: 28px 6%;
+  }
+
+  .nameText {
+    font-size: clamp(65px, 16vw, 120px);
+  }
+
+  .preloaderEyebrow {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+  }
+
+  .preloaderDescription {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .ambientLight {
+    width: 350px;
+    height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .preloaderTop {
+    font-size: 8px;
+    letter-spacing: 0.15em;
+  }
+
+  .nameText {
+    font-size: clamp(58px, 16vw, 85px);
+    letter-spacing: 0.035em;
+  }
+
+  .preloaderEyebrow {
+    gap: 9px;
+    font-size: 7px;
+  }
+
+  .eyebrowLine {
+    width: 20px;
+  }
+
+  .preloaderDescription {
+    font-size: 7px;
+    letter-spacing: 0.15em;
+  }
+
+  .loadingText {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .bottomMeta {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader *,
+  .preloader::before,
+  .preloader::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

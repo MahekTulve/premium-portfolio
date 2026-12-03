@@ -1,72 +1,29 @@
+
 "use client";
 
-import { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-// CSS Module import kiya
+import { useEffect, useState } from "react";
 import styles from "./Hero.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const [minimumTimePassed, setMinimumTimePassed] = useState(false);
 
+  // Minimum 3 seconds
   useEffect(() => {
-    const section = sectionRef.current;
-    const title = titleRef.current;
-    const glow = glowRef.current;
-    if (!section || !title || !glow) return;
+    const timer = window.setTimeout(() => {
+      setMinimumTimePassed(true);
+    }, 3000);
 
-    // Custom module class se query selector badla (.char -> styles.char)
-    const chars = title.querySelectorAll(`.${styles.char}`);
-    gsap.from(chars, {
-      y: 120,
-      opacity: 0,
-      rotateX: -40,
-      stagger: 0.04,
-      duration: 1.4,
-      ease: "power4.out",
-      delay: 0.5,
-    });
-
-    gsap.from("[data-hero-fade]", {
-      y: 40,
-      opacity: 0,
-      duration: 1.2,
-      stagger: 0.15,
-      delay: 1.2,
-      ease: "power3.out",
-    });
-
-    gsap.to(glow, {
-      scale: 1.3,
-      opacity: 0.6,
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1.5,
-      },
-    });
-
-    gsap.to(title, {
-      y: -120,
-      opacity: 0.3,
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "80% top",
-        scrub: 1.2,
-      },
-    });
+    return () => window.clearTimeout(timer);
   }, []);
 
-  
+  // Wait for video and minimum duration
+  const isLoading = !videoReady || !minimumTimePassed;
 
   return (
-    <section ref={sectionRef} className={styles.section}>
+    <section className={styles.section}>
+
+      {/* Background Video */}
       <video
         className={styles.photoctn}
         autoPlay
@@ -74,20 +31,85 @@ export function Hero() {
         loop
         playsInline
         preload="auto"
+        onCanPlay={() => setVideoReady(true)}
+        onError={() => setVideoReady(true)}
       >
         <source src="/videos/Hero.webm" type="video/webm" />
       </video>
-      
 
-      {/* <motion.div
-        data-hero-fade
-        className={styles.scrollIndicator}
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+      {/* Luxury Editorial Preloader */}
+      <div
+        className={`${styles.preloader} ${
+          !isLoading ? styles.preloaderExit : ""
+        }`}
+        aria-hidden={!isLoading}
       >
-        <span className={styles.scrollText}>Scroll</span>
-        <span className={styles.scrollLine} />
-      </motion.div> */}
+
+        {/* Background Lights */}
+        <div className={styles.ambientLight}></div>
+        <div className={styles.ambientLightTwo}></div>
+
+        {/* Top Information */}
+        <div className={styles.preloaderTop}>
+          <span>PORTFOLIO</span>
+          <span>2026 — INDIA</span>
+        </div>
+
+        {/* Main Reveal */}
+        <div className={styles.revealContent}>
+
+          <div className={styles.preloaderEyebrow}>
+            <span className={styles.eyebrowLine}></span>
+            <span>CREATIVE DEVELOPER</span>
+            <span className={styles.eyebrowLine}></span>
+          </div>
+
+          <div className={styles.nameReveal}>
+            <h1 className={styles.nameText}>
+              MAHEK<span className={styles.nameDot}>.</span>
+            </h1>
+
+            <div className={styles.goldSweep}></div>
+          </div>
+
+          <div className={styles.nameUnderline}>
+            <span></span>
+          </div>
+
+          <p className={styles.preloaderDescription}>
+            DESIGN <i>—</i> DEVELOP <i>—</i> DEPLOY
+          </p>
+
+        </div>
+
+        {/* Bottom Information */}
+        <div className={styles.preloaderBottom}>
+
+          <div className={styles.loadingText}>
+            <span>CRAFTING DIGITAL EXPERIENCES</span>
+            <span className={styles.loadingDots}>
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+          </div>
+
+          <div className={styles.progressTrack}>
+            <div className={styles.progressBar}></div>
+          </div>
+
+          <div className={styles.bottomMeta}>
+            <span>CREATIVITY IN MOTION</span>
+            <span>MAHEK TULVE © 2026</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Original Hero Background Glow */}
+      <div className={styles.bottomGlow}></div>
+
     </section>
   );
 }
